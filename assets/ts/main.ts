@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import '../css/style.css';
-import { createIcons, Users, Mail, ArrowRight, X, ChevronDown } from 'lucide';
+import { createIcons, Users, Mail, ArrowRight, X, ChevronDown, Gamepad2 } from 'lucide';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
@@ -33,7 +33,8 @@ function refreshIcons(): void {
       Mail,
       ArrowRight,
       X,
-      ChevronDown
+      ChevronDown,
+      Gamepad2
     }
   });
 }
@@ -49,10 +50,6 @@ if ('scrollRestoration' in history) {
 ScrollTrigger.clearScrollMemory('manual');
 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
-window.addEventListener('beforeunload', () => {
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-});
-
 // ---------------------------------------------------------------------------
 // 2. Global State & Skin Config
 // ---------------------------------------------------------------------------
@@ -66,6 +63,7 @@ export function isMobileViewport(): boolean {
 let activeGameId: GameId = 'orbitar';
 let currentSkin: SkinKey = 'astronaut';
 let isHeroSplash = true;
+const SCREEN2_INTERACTIVE_THRESHOLD = 0.38;
 let savedCarouselScrollLeft = 0;
 let gestureStartScrollY = 0;
 let gateLockedTarget: number | null = null;
@@ -160,7 +158,7 @@ export function updateGlobalBackground(progress: number, gameId: GameId): void {
   const impGlow = document.getElementById('global-impostor-glow');
   const spaceCanvas = document.getElementById('global-space-canvas');
 
-  // Hero Splash Screen and initial view of "Elegí tu Próxima Aventura"
+  // Hero Splash Screen and initial view of "Elige tu Próxima Aventura"
   // Remains 100% identical to the first screen until user begins scrolling in Screen 2
   if (progress <= 0.52) {
     if (bgBase) bgBase.style.backgroundColor = '#030612';
@@ -213,15 +211,15 @@ export function updatePortalCardsUI(gameId: GameId): void {
 
   if (frameOrb && frameImp) {
     if (gameId === 'orbitar') {
-      frameOrb.classList.add('border-2', 'border-cyan-400/80', 'shadow-[0_0_35px_rgba(34,211,238,0.25)]');
-      frameOrb.classList.remove('border', 'border-white/10', 'shadow-xl');
-      frameImp.classList.remove('border-2', 'border-potasio-primary/80', 'shadow-[0_0_35px_rgba(244,238,90,0.3)]');
-      frameImp.classList.add('border', 'border-white/10', 'shadow-xl');
+      frameOrb.classList.add('border-cyan-400/70', 'shadow-2xl');
+      frameOrb.classList.remove('border-white/10', 'shadow-xl');
+      frameImp.classList.remove('border-potasio-primary/70', 'shadow-2xl');
+      frameImp.classList.add('border-white/10', 'shadow-xl');
     } else {
-      frameImp.classList.add('border-2', 'border-potasio-primary/80', 'shadow-[0_0_35px_rgba(244,238,90,0.3)]');
-      frameImp.classList.remove('border', 'border-white/10', 'shadow-xl');
-      frameOrb.classList.remove('border-2', 'border-cyan-400/80', 'shadow-[0_0_35px_rgba(34,211,238,0.25)]');
-      frameOrb.classList.add('border', 'border-white/10', 'shadow-xl');
+      frameImp.classList.add('border-potasio-primary/70', 'shadow-2xl');
+      frameImp.classList.remove('border-white/10', 'shadow-xl');
+      frameOrb.classList.remove('border-cyan-400/70', 'shadow-2xl');
+      frameOrb.classList.add('border-white/10', 'shadow-xl');
     }
   }
 
@@ -229,10 +227,10 @@ export function updatePortalCardsUI(gameId: GameId): void {
   const dotImp = document.getElementById('dot-impostor');
   if (dotOrb && dotImp) {
     if (gameId === 'orbitar') {
-      dotOrb.className = "w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] transition-all scale-125";
+      dotOrb.className = "w-2.5 h-2.5 rounded-full bg-cyan-400 transition-all scale-125";
       dotImp.className = "w-2.5 h-2.5 rounded-full bg-slate-600 transition-all scale-100";
     } else {
-      dotImp.className = "w-2.5 h-2.5 rounded-full bg-potasio-primary shadow-[0_0_8px_rgba(244,238,90,0.8)] transition-all scale-125";
+      dotImp.className = "w-2.5 h-2.5 rounded-full bg-potasio-primary transition-all scale-125";
       dotOrb.className = "w-2.5 h-2.5 rounded-full bg-slate-600 transition-all scale-100";
     }
   }
@@ -271,6 +269,12 @@ export function updateAdventureModalTransition(): void {
   const heroProgress = Math.min(Math.max(heroScrolled / heroStickyScrollable, 0), 1);
 
   // Phase 1: Centering selected card & fading unselected cards (heroProgress: 0.54 -> 0.92)
+  const isScreen2Interactive = heroProgress >= SCREEN2_INTERACTIVE_THRESHOLD;
+  const adventureLayer = document.getElementById('adventure-layer');
+  if (adventureLayer) {
+    gsap.set(adventureLayer, { pointerEvents: isScreen2Interactive ? 'auto' : 'none' });
+  }
+
   const rawCenter = Math.min(Math.max((heroProgress - 0.54) / 0.38, 0), 1);
   const easeCenter = gsap.parseEase("power2.inOut")(rawCenter);
 
@@ -297,7 +301,7 @@ export function updateAdventureModalTransition(): void {
     }
   }
 
-  // 1. Fade out "Elegí tu Próxima Aventura" header and carousel dots during Phase 1
+  // 1. Fade out "Elige tu Próxima Aventura" header and carousel dots during Phase 1
   if (adventureHeader) {
     gsap.set(adventureHeader, {
       opacity: 1 - easeCenter,
@@ -310,7 +314,7 @@ export function updateAdventureModalTransition(): void {
     gsap.set(carouselDots, {
       opacity: Math.max(0, 1 - rawCenter * 3),
       y: -12 * easeCenter,
-      pointerEvents: rawCenter > 0.05 ? 'none' : 'auto'
+      pointerEvents: (isScreen2Interactive && rawCenter <= 0.05) ? 'auto' : 'none'
     });
   }
 
@@ -341,7 +345,7 @@ export function updateAdventureModalTransition(): void {
         y: 0,
         opacity: 1 - easeCenter,
         scale: 1 - 0.05 * easeCenter,
-        pointerEvents: rawCenter > 0.15 ? 'none' : 'auto',
+        pointerEvents: (isScreen2Interactive && rawCenter <= 0.15) ? 'auto' : 'none',
         zIndex: 10
       });
       if (frameEl) {
@@ -383,7 +387,7 @@ export function updateAdventureModalTransition(): void {
       y: dy,
       scale: 1,
       opacity: isInScreen3OrLater ? 0 : 1,
-      pointerEvents: rawCenter > 0.25 ? 'none' : 'auto',
+      pointerEvents: (isScreen2Interactive && rawCenter <= 0.25) ? 'auto' : 'none',
       zIndex: 40
     });
 
@@ -647,7 +651,7 @@ heroTl
   .to("#scroll-indicator", { opacity: 0, scale: 0.5, duration: 0.25, ease: "power1.out" })
   .to("#hero-logo-layer", { opacity: 0, scale: 1.05, duration: 0.50, ease: "power2.inOut" }, 0)
   .to("#hero-spotlight", { opacity: 0, duration: 0.35 }, 0)
-  .to("#adventure-layer", { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.50, ease: "power2.out" }, 0.15)
+  .to("#adventure-layer", { opacity: 1, y: 0, duration: 0.50, ease: "power2.out" }, 0.15)
   .to({}, { duration: 0.85 }); // Compact span for Screen 2 modal centering
 
 ScrollTrigger.create({
@@ -803,7 +807,7 @@ window.addEventListener('wheel', (e) => {
     }
   }
 
-  // Screen 1 (Splash) <-> Screen 2 ("Elegí tu Próxima Aventura") Auto-Glide on wheel
+  // Screen 1 (Splash) <-> Screen 2 ("Elige tu Próxima Aventura") Auto-Glide on wheel
   if (heroSceneEl && !isHeroAutoScrolling && !isProgrammaticScroll) {
     const rect = heroSceneEl.getBoundingClientRect();
     if (rect.top <= 10 && rect.bottom >= window.innerHeight - 10) {
@@ -1042,9 +1046,9 @@ export function selectSkin(skinKey: SkinKey): void {
     const btn = document.getElementById(`portal-skin-${k}`);
     if (!btn) return;
     if (k === skinKey) {
-      btn.className = 'portal-skin-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-cyan-400/20 border-2 border-cyan-400 text-white text-xs font-mono font-bold transition-all';
+      btn.className = 'portal-skin-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-cyan-400/15 border border-cyan-400/80 text-white text-xs font-semibold transition-all';
     } else {
-      btn.className = 'portal-skin-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-dark-800 border border-white/10 text-slate-400 hover:text-white text-xs font-mono transition-all';
+      btn.className = 'portal-skin-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl bg-dark-900/60 border border-white/10 text-slate-400 hover:text-white text-xs transition-all';
     }
   });
 }
@@ -1052,14 +1056,17 @@ export function selectSkin(skinKey: SkinKey): void {
 // Attach skin buttons
 document.getElementById('portal-skin-astronaut')?.addEventListener('click', (e) => {
   e.stopPropagation();
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
   selectSkin('astronaut');
 });
 document.getElementById('portal-skin-pilot')?.addEventListener('click', (e) => {
   e.stopPropagation();
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
   selectSkin('pilot');
 });
 document.getElementById('portal-skin-mecha')?.addEventListener('click', (e) => {
   e.stopPropagation();
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
   selectSkin('mecha');
 });
 
@@ -1261,10 +1268,22 @@ export function launchGame(gameId: GameId): void {
   selectGame(gameId);
 }
 
-document.getElementById('portal-orbitar')?.addEventListener('click', () => selectGame('orbitar'));
-document.getElementById('portal-impostor')?.addEventListener('click', () => selectGame('impostor'));
-document.getElementById('dot-orbitar')?.addEventListener('click', () => selectGame('orbitar'));
-document.getElementById('dot-impostor')?.addEventListener('click', () => selectGame('impostor'));
+document.getElementById('portal-orbitar')?.addEventListener('click', () => {
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
+  selectGame('orbitar');
+});
+document.getElementById('portal-impostor')?.addEventListener('click', () => {
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
+  selectGame('impostor');
+});
+document.getElementById('dot-orbitar')?.addEventListener('click', () => {
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
+  selectGame('orbitar');
+});
+document.getElementById('dot-impostor')?.addEventListener('click', () => {
+  if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
+  selectGame('impostor');
+});
 
 // Mobile horizontal carousel scroll tracking
 const adventureCarousel = document.getElementById('adventure-cards-container');
@@ -1273,6 +1292,7 @@ let carouselDebounce: number | null = null;
 if (adventureCarousel) {
   adventureCarousel.addEventListener('scroll', () => {
     if (!isMobileViewport() || isProgrammaticCarouselScroll) return;
+    if (getHeroScrollProgress() < SCREEN2_INTERACTIVE_THRESHOLD) return;
     if (carouselDebounce) cancelAnimationFrame(carouselDebounce);
     carouselDebounce = requestAnimationFrame(() => {
       const containerRect = adventureCarousel.getBoundingClientRect();
@@ -1414,25 +1434,25 @@ function buildOrbitarTimeline(): gsap.core.Timeline {
     // 2. Volando y tránsito intermedio (2.95 <= t < 9.15): normal
     // 3. Planeta Objetivo (t >= 9.15): relaxed
     if (currentSkin === 'astronaut' && botImgEl) {
-        const targetSrc = t < 2.95
-          ? SKIN_CONFIG.astronaut.alert
-          : (t < 9.15 ? SKIN_CONFIG.astronaut.normal : SKIN_CONFIG.astronaut.relaxed);
+      const targetSrc = t < 2.95
+        ? SKIN_CONFIG.astronaut.alert
+        : (t < 9.15 ? SKIN_CONFIG.astronaut.normal : SKIN_CONFIG.astronaut.relaxed);
 
-        if (botImgEl.src !== targetSrc && !botImgEl.src.endsWith(targetSrc)) {
-          botImgEl.src = targetSrc;
-        }
+      if (botImgEl.src !== targetSrc && !botImgEl.src.endsWith(targetSrc)) {
+        botImgEl.src = targetSrc;
       }
+    }
 
-      // Efecto de propulsor: boost al volar, idle vivo al orbitar o detenerse
-      const isFlying = (t >= 2.95 && t <= 5.05) || (t >= 7.15 && t <= 9.25);
-      if (thrusterEl) {
-        if (isFlying) {
-          thrusterEl.classList.add('bot-thruster-boost');
-        } else {
-          thrusterEl.classList.remove('bot-thruster-boost');
-        }
+    // Efecto de propulsor: boost al volar, idle vivo al orbitar o detenerse
+    const isFlying = (t >= 2.95 && t <= 5.05) || (t >= 7.15 && t <= 9.25);
+    if (thrusterEl) {
+      if (isFlying) {
+        thrusterEl.classList.add('bot-thruster-boost');
+      } else {
+        thrusterEl.classList.remove('bot-thruster-boost');
       }
-    });
+    }
+  });
 
   return tl;
 }
@@ -1463,14 +1483,14 @@ function buildImpostorTimeline(): gsap.core.Timeline {
       w.className = 'text-center font-display font-bold text-xs sm:text-sm text-purple-300 drop-shadow-[0_0_8px_rgba(197,120,203,0.8)]';
     }
     if (s) {
-      s.textContent = '✓ Palabra clave';
-      s.className = 'text-[9px] font-mono text-purple-300 text-center font-bold';
+      s.textContent = 'Palabra clave';
+      s.className = 'text-[9px] text-purple-300 text-center font-semibold';
     }
     if (cards[0]) cards[0].classList.add('border-purple-400/60');
   }, [], 1.0)
     .to(cards[0], { scale: 1.08, duration: 0.3, yoyo: true, repeat: 1 }, 1.0);
 
-  // Step 2: Scan Paloma (Card 2)
+  // Step 2: Scan Agostina (Card 2)
   tl.to(magnifier, { x: -10, y: -30, duration: 0.8, ease: "power1.inOut" }, 1.8)
     .call(() => {
       const w = document.getElementById('card-2-word');
@@ -1480,8 +1500,8 @@ function buildImpostorTimeline(): gsap.core.Timeline {
         w.className = 'text-center font-display font-bold text-xs sm:text-sm text-purple-300 drop-shadow-[0_0_8px_rgba(197,120,203,0.8)]';
       }
       if (s) {
-        s.textContent = '✓ Palabra clave';
-        s.className = 'text-[9px] font-mono text-purple-300 text-center font-bold';
+        s.textContent = 'Palabra clave';
+        s.className = 'text-[9px] text-purple-300 text-center font-semibold';
       }
       if (cards[1]) cards[1].classList.add('border-purple-400/60');
     }, [], 2.6)
@@ -1493,12 +1513,12 @@ function buildImpostorTimeline(): gsap.core.Timeline {
       const w = document.getElementById('card-3-word');
       const s = document.getElementById('card-3-status');
       if (w) {
-        w.textContent = '¿Sospechoso?';
+        w.textContent = 'CELULAR';
         w.className = 'text-center font-display font-bold text-xs sm:text-sm text-potasio-primary animate-pulse';
       }
       if (s) {
-        s.textContent = '⚠️ Pistas dudosas';
-        s.className = 'text-[9px] font-mono text-potasio-primary text-center font-bold';
+        s.textContent = 'Pistas dudosas';
+        s.className = 'text-[9px] text-potasio-primary text-center font-semibold';
       }
     }, [], 4.3)
     .to(cards[2], { x: "+=4", yoyo: true, repeat: 7, duration: 0.08 }, 4.4)
@@ -1506,7 +1526,7 @@ function buildImpostorTimeline(): gsap.core.Timeline {
       if (card3Front) card3Front.classList.add('hidden');
       if (card3Back) card3Back.classList.remove('hidden');
       if (cards[2]) {
-        cards[2].className = 'impostor-card w-24 h-36 sm:w-28 sm:h-42 rounded-2xl bg-gradient-to-br from-slate-900 to-red-950 border-2 border-red-500 shadow-[0_0_40px_rgba(239,68,68,0.8)] p-3 flex flex-col justify-between transform-style-3d will-change-transform transition-all z-30 scale-110';
+        cards[2].className = 'impostor-card w-24 h-36 sm:w-28 sm:h-42 rounded-2xl bg-gradient-to-br from-slate-900 to-red-950 border-2 border-red-500 shadow-2xl p-3 flex flex-col justify-between transform-style-3d will-change-transform transition-all z-30 scale-110';
       }
     }, [], 5.1)
     .to(cards[2], { scale: 1.15, duration: 0.25, yoyo: true, repeat: 1 }, 5.1)
@@ -1644,6 +1664,15 @@ if (bottomSceneEl) {
 document.getElementById('showcase-scroll-cue')?.addEventListener('click', () => {
   const { cp5 } = getSectionBoundaries();
   programmaticScrollTo(cp5, 0.9);
+});
+
+// Prevent Play Store button clicks when leaving Screen 4 for Screen 5 (Contact)
+document.querySelectorAll<HTMLAnchorElement>('.traveling-play-btn').forEach((btn) => {
+  btn.addEventListener('click', (e) => {
+    if (bottomTl.progress() > 0.05) {
+      e.preventDefault();
+    }
+  });
 });
 
 // Anchor Navigation for navlinks (#contact, #about, #games)
