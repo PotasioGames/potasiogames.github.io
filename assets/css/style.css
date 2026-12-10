@@ -37,27 +37,19 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
-/* Layout Stability */
-html {
-    scrollbar-gutter: stable;
+/* Hide Scrollbars Globally (Desktop & Mobile) */
+html,
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
-/* Custom Scrollbar */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
 ::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #0a0f1a;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #475569;
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* Utilities */
@@ -200,7 +192,16 @@ html {
     color: #ef4444;
     text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
     box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), inset 0 0 15px rgba(239, 68, 68, 0.3);
-    transform: rotate(-12deg);
+    animation: impostorStampBounce 1s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes impostorStampBounce {
+    0%, 100% {
+        transform: translateY(3px) rotate(-12deg);
+    }
+    50% {
+        transform: translateY(-2px) rotate(-12deg);
+    }
 }
 
 /* Glassmorphism Card Hover */
