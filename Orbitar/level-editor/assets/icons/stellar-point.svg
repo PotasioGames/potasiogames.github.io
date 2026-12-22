@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Large 4-Pointed Sparkle Star (Left) -->
+  <path d="M 38,8 Q 38,40 6,40 Q 38,40 38,72 Q 38,40 70,40 Q 38,40 38,8 Z" 
+        fill="#F1E05A"/>
+  <path d="M 38,18 Q 38,40 16,40 Q 38,40 38,62 Q 38,40 60,40 Q 38,40 38,18 Z" 
+        fill="#FFF9A6" opacity="0.6"/>
+
+  <!-- Top-Right Small 4-Pointed Sparkle Star -->
+  <path d="M 76,12 Q 76,28 60,28 Q 76,28 76,44 Q 76,28 92,28 Q 76,28 76,12 Z" 
+        fill="#F39C12"/>
+
+  <!-- Bottom-Right Small 4-Pointed Sparkle Star -->
+  <path d="M 76,56 Q 76,72 60,72 Q 76,72 76,88 Q 76,72 92,72 Q 76,72 76,56 Z" 
+        fill="#F5B041"/>
+</svg>

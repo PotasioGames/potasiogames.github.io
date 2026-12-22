@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Esfera base del micro-planeta artificial (r=25.5 para alinear con nodeRadius) -->
+    <radialGradient id="nodeSphereGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#4A5D7A" />
+      <stop offset="52%" stop-color="#2D3B50" />
+      <stop offset="85%" stop-color="#192334" />
+      <stop offset="100%" stop-color="#0E1522" />
+    </radialGradient>
+
+    <!-- Núcleo aguamarina central -->
+    <radialGradient id="nodeCoreGrad" cx="42%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="30%" stop-color="#B8FFF0" />
+      <stop offset="68%" stop-color="#2EE6A6" />
+      <stop offset="100%" stop-color="#0A664D" />
+    </radialGradient>
+
+    <!-- Halo sutil del núcleo -->
+    <radialGradient id="nodeCoreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2EE6A6" stop-opacity="0.65" />
+      <stop offset="65%" stop-color="#5EEAD4" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#2EE6A6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- 1. Cuerpo esférico principal con sombreado 3D Orbitar -->
+    <circle cx="32" cy="32" r="25.5" fill="url(#nodeSphereGrad)" stroke="#5EEAD4" stroke-width="1.6" />
+
+    <!-- Penumbra esférica inferior derecha -->
+    <path d="M 14 50 A 25.5 25.5 0 0 0 50 14 A 22 22 0 0 1 14 50 Z" fill="#000000" opacity="0.22" />
+
+    <!-- 2. Costura ecuatorial discreta con anclajes laterales -->
+    <line x1="7.5" y1="32" x2="22.5" y2="32" stroke="#5EEAD4" stroke-width="1.1" opacity="0.55" />
+    <line x1="41.5" y1="32" x2="56.5" y2="32" stroke="#5EEAD4" stroke-width="1.1" opacity="0.55" />
+    <circle cx="9.5" cy="32" r="1.8" fill="#CBD5E1" stroke="#334155" stroke-width="0.9" />
+    <circle cx="54.5" cy="32" r="1.8" fill="#CBD5E1" stroke="#334155" stroke-width="0.9" />
+
+    <!-- 3. Destello especular esférico superior izquierdo (consistente con BasePlanet) -->
+    <ellipse cx="22.5" cy="20" rx="5.2" ry="3.4" transform="rotate(-32 22.5 20)" fill="#FFFFFF" opacity="0.28" />
+
+    <!-- 4. Núcleo aguamarina compacto -->
+    <circle cx="32" cy="32" r="11" fill="url(#nodeCoreHalo)" />
+    <circle cx="32" cy="32" r="8.2" fill="#0B1622" stroke="#5EEAD4" stroke-width="1.4" />
+    <circle cx="32" cy="32" r="6" fill="url(#nodeCoreGrad)" />
+    <circle cx="30" cy="30" r="1.8" fill="#FFFFFF" opacity="0.95" />
+  </g>
+</svg>
