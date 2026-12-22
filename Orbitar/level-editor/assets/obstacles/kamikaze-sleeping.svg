@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Armadura metálica principal (estilo Orbitar) -->
+    <linearGradient id="sleepHullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3A4E" />
+      <stop offset="50%" stop-color="#1E2738" />
+      <stop offset="100%" stop-color="#121824" />
+    </linearGradient>
+
+    <!-- Bisel superior iluminado -->
+    <linearGradient id="sleepBevelTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#556B8D" />
+      <stop offset="100%" stop-color="#2B384E" />
+    </linearGradient>
+
+    <!-- Placa interior empotrada del visor -->
+    <radialGradient id="sleepSocketGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#141B26" />
+      <stop offset="100%" stop-color="#090D14" />
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Antena superior corta en reposo -->
+    <line x1="32" y1="6" x2="32" y2="13" stroke="#556B8D" stroke-width="2.2" />
+    <circle cx="32" cy="5.5" r="2.2" fill="#2B384E" stroke="#6C7A96" stroke-width="1.2" />
+
+    <!-- Aletas laterales plegadas contra el cuerpo (modo standby) -->
+    <polygon points="15,22 9,27 9,42 16,45" fill="#18202E" stroke="#3D4D6B" stroke-width="1.6" />
+    <polygon points="49,22 55,27 55,42 48,45" fill="#18202E" stroke="#3D4D6B" stroke-width="1.6" />
+
+    <!-- Chasis octogonal compacto del guardián espacial -->
+    <polygon points="22,13 42,13 51,23 51,43 41,53 23,53 13,43 13,23"
+      fill="url(#sleepHullGrad)"
+      stroke="#4B5E7D"
+      stroke-width="2" />
+
+    <!-- Placa frontal biselada superior -->
+    <polygon points="23,15 41,15 47,22 17,22" fill="url(#sleepBevelTop)" opacity="0.65" />
+
+    <!-- Tornillos / remaches laterales sutiles -->
+    <circle cx="19" cy="24" r="1.2" fill="#6C7A96" opacity="0.7" />
+    <circle cx="45" cy="24" r="1.2" fill="#6C7A96" opacity="0.7" />
+    <circle cx="19" cy="42" r="1.2" fill="#6C7A96" opacity="0.55" />
+    <circle cx="45" cy="42" r="1.2" fill="#6C7A96" opacity="0.55" />
+
+    <!-- Marco circular amplio del ojo cibernético -->
+    <circle cx="32" cy="34" r="13.5" fill="url(#sleepSocketGrad)" stroke="#4B5E7D" stroke-width="2" />
+
+    <!-- Párpados blindados cerrados sobre el visor -->
+    <path d="M 20 33.5 A 12 12 0 0 1 44 33.5 L 44 34 Q 32 38.5 20 34 Z"
+      fill="#253145"
+      stroke="#3D4D6B"
+      stroke-width="1.2" />
+    <path d="M 20 34 Q 32 38.5 44 34 L 44 35.5 A 12 12 0 0 1 20 35.5 Z"
+      fill="#151C28"
+      stroke="#2E3C52"
+      stroke-width="1" />
+
+    <!-- Ranura del ojo cerrado curvada hacia abajo ("dormido" legible incluso a 28 px) -->
+    <path d="M 21.5 34.5 Q 32 40.5 42.5 34.5"
+      fill="none"
+      stroke="#8B9BB4"
+      stroke-width="2.4" />
+    <!-- Sutil destello tenue en espera -->
+    <path d="M 27 36.8 Q 32 38.8 37 36.8"
+      fill="none"
+      stroke="#6C7A96"
+      stroke-width="1.1"
+      opacity="0.75" />
+
+    <!-- Base inferior inactiva (sin propulsor encendido) -->
+    <polygon points="25,53 39,53 36,57 28,57" fill="#101522" stroke="#3D4D6B" stroke-width="1.5" />
+  </g>
+</svg>

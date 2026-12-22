@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbitar · Level Editor</title>
+  <script type="module" crossorigin src="./assets/index-CiJSZR7d.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-dEI4tV99.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ── Toolbar ── -->
+    <header id="toolbar" role="toolbar" aria-label="Barra de herramientas del editor">
+      <!-- 1. Menú Desplegable de Archivo (Extremo izquierdo estándar) -->
+      <div class="dropdown" id="dropdown-file-menu" data-admin-only="true">
+        <button id="btn-file-menu-toggle" type="button" class="btn btn-primary" aria-haspopup="true"
+          aria-expanded="false" title="Opciones de archivo, importación y exportación">
+          💾 ARCHIVO ▾
+        </button>
+        <div class="dropdown-menu dropdown-menu-left" id="file-dropdown-content" role="menu"
+          aria-label="Menú de archivo">
+          <button id="btn-import" type="button" class="dropdown-item" role="menuitem">
+            <span style="font-size: 14px;">📥</span> Importar Pack / Nivel...
+          </button>
+          <button id="btn-export-pack" type="button" class="dropdown-item" role="menuitem">
+            <span style="font-size: 14px;">💾</span> Exportar Pack Completo (.json)
+          </button>
+          <button id="btn-export-level" type="button" class="dropdown-item" role="menuitem">
+            <span style="font-size: 14px;">📄</span> Exportar Nivel Activo (.json)
+          </button>
+          <div class="dropdown-divider"></div>
+          <button id="btn-reset-pack" type="button" class="dropdown-item dropdown-item-danger" role="menuitem">
+            <span style="font-size: 14px;">✨</span> Nuevo Pack Vacío...
+          </button>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-header">Herramientas</div>
+          <a href="../modal-tester/index.html" class="dropdown-item" role="menuitem" title="Abrir Probador de Modales">
+            <span style="font-size: 14px;">🪟</span> Modal Tester
+          </a>
+          <a href="../sound-mixer/index.html" class="dropdown-item" role="menuitem"
+            title="Abrir Mezclador de Audio y Laboratorio de Sonido">
+            <span style="font-size: 14px;">🎛️</span> Sound Mixer
+          </a>
+          <a href="../trail-tester/index.html" class="dropdown-item" role="menuitem"
+            title="Abrir Probador de Skins y Trails">
+            <span style="font-size: 14px;">✨</span> Probador de Skins y Trails
+          </a>
+        </div>
+        <input id="import-file-input" type="file" accept=".json" style="display:none"
+          aria-label="Importar archivo JSON" />
+      </div>
+
+      <div class="toolbar-sep" data-admin-only="true"></div>
+
+      <!-- 2. Navegación de niveles -->
+      <div id="level-nav" data-admin-only="true" role="group" aria-label="Navegación de niveles">
+        <button id="btn-prev-level" title="Nivel anterior" aria-label="Nivel anterior">‹</button>
+        <span id="level-indicator" aria-live="polite">NIVEL 1 / 1</span>
+        <button id="btn-next-level" title="Nivel siguiente" aria-label="Nivel siguiente">›</button>
+      </div>
+
+      <div class="toolbar-sep" data-admin-only="true"></div>
+
+      <!-- 3. Gestión y acciones de nivel -->
+      <div id="level-management-group" data-admin-only="true" class="toolbar-btn-group" role="group"
+        aria-label="Gestión de nivel">
+        <!-- Menú desplegable para añadir/insertar/duplicar nivel -->
+        <div class="dropdown" id="dropdown-add-level">
+          <button id="btn-add-level-toggle" type="button" class="btn btn-success" aria-haspopup="true"
+            aria-expanded="false" title="Opciones para insertar o crear un nivel">
+            ➕ INSERTAR ▾
+          </button>
+          <div class="dropdown-menu dropdown-menu-left" id="add-level-dropdown-content" role="menu"
+            aria-label="Opciones de inserción de nivel">
+            <button id="btn-insert-level-after" type="button" class="dropdown-item" role="menuitem"
+              title="Inserta un nivel vacío inmediatamente después del nivel actual">
+              <span style="font-size: 14px;">➕</span> Insertar después del actual
+            </button>
+            <button id="btn-add-level-end" type="button" class="dropdown-item" role="menuitem"
+              title="Agrega un nivel vacío al final del paquete de niveles">
+              <span style="font-size: 14px;">📑</span> Agregar al final del pack
+            </button>
+            <div class="dropdown-divider"></div>
+            <button id="btn-duplicate-level" type="button" class="dropdown-item" role="menuitem"
+              title="Duplica el nivel activo con todos sus elementos en la siguiente posición">
+              <span style="font-size: 14px;">📋</span> Duplicar nivel actual
+            </button>
+          </div>
+        </div>
+
+        <!-- Menú desplegable para acciones sobre el nivel activo (Copiar, Pegar, Limpiar, Eliminar) -->
+        <div class="dropdown" id="dropdown-level-actions">
+          <button id="btn-level-actions-toggle" type="button" class="btn" aria-haspopup="true" aria-expanded="false"
+            title="Acciones del nivel (copiar, pegar, limpiar, eliminar)">
+            ⚙️ ACCIONES ▾
+          </button>
+          <div class="dropdown-menu dropdown-menu-left" id="level-actions-dropdown-content" role="menu"
+            aria-label="Acciones del nivel">
+            <button id="btn-copy-level" type="button" class="dropdown-item" role="menuitem"
+              title="Copiar nivel activo al portapapeles">
+              <span style="font-size: 14px;">📋</span> Copiar nivel
+            </button>
+            <button id="btn-paste-level" type="button" class="dropdown-item" role="menuitem"
+              title="Pegar nivel copiado en el nivel activo" disabled>
+              <span style="font-size: 14px;">📥</span> Pegar nivel
+            </button>
+            <div class="dropdown-divider"></div>
+            <button id="btn-clear-level" type="button" class="dropdown-item dropdown-item-warning" role="menuitem"
+              title="Vaciar todos los planetas, estrellas y obstáculos del nivel">
+              <span style="font-size: 14px;">🧹</span> Limpiar nivel
+            </button>
+            <button id="btn-delete-level" type="button" class="dropdown-item dropdown-item-danger" role="menuitem"
+              title="Eliminar el nivel actual del pack">
+              <span style="font-size: 14px;">🗑</span> Eliminar nivel
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-clear-level-community" type="button" class="btn dropdown-item-warning" data-community-only="true"
+        title="Vaciar todos los planetas, estrellas y obstáculos de tu nivel">
+        🧹 Limpiar
+      </button>
+
+      <div class="toolbar-btn-group" role="group" aria-label="Historial de cambios" style="display: flex; gap: 4px;">
+        <button id="btn-undo" type="button" class="btn" title="Deshacer (Cmd/Ctrl + Z)" aria-label="Deshacer"
+          disabled>↶</button>
+        <button id="btn-redo" type="button" class="btn" title="Rehacer (Cmd/Ctrl + Shift + Z)" aria-label="Rehacer"
+          disabled>↷</button>
+      </div>
+
+      <div class="toolbar-sep"></div>
+
+      <!-- 4. Dimensiones del nivel activo -->
+      <div class="toolbar-meta-group" role="group" aria-label="Dimensiones del nivel"
+        style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <label for="input-width"
+            style="color: var(--text-secondary); font-size: 11px; font-weight: 600;">ANCHO</label>
+          <input id="input-width" type="number" class="props-input" min="400" max="500" step="10"
+            style="width: 68px; height: 28px;" title="Ancho del nivel en píxeles (400px a 500px)"
+            aria-label="Ancho del nivel" />
+          <span style="color: var(--text-muted); font-size: 10px;">px</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <label for="input-height"
+            style="color: var(--text-secondary); font-size: 11px; font-weight: 600;">ALTO</label>
+          <input id="input-height" type="number" class="props-input" min="800" step="50"
+            style="width: 68px; height: 28px;" title="Altura del nivel en píxeles (mínimo 800px)"
+            aria-label="Altura del nivel" />
+          <span style="color: var(--text-muted); font-size: 10px;">px</span>
+        </div>
+      </div>
+
+      <div class="toolbar-sep"></div>
+
+      <!-- 4.1 Tipo de nivel -->
+      <div class="toolbar-meta-group" role="group" aria-label="Tipo de nivel"
+        style="display: flex; align-items: center; gap: 8px;">
+        <label for="select-level-type"
+          style="color: var(--text-secondary); font-size: 11px; font-weight: 600;">TIPO</label>
+        <select id="select-level-type" class="props-select" style="height: 28px; font-size: 11px;">
+          <option value="normal">Normal</option>
+          <option value="boss" data-admin-only="true">Jefe</option>
+          <option value="cosmic_storm">Tormenta Cósmica</option>
+        </select>
+      </div>
+
+      <div class="toolbar-sep"></div>
+      <div id="toolbar-spacer"></div>
+
+      <button id="btn-help" type="button" class="btn" title="Ver guía rápida y atajos de teclado">❓ Controles</button>
+      <span id="verification-badge" class="verification-badge" data-community-only="true"
+        title="Superá tu propio nivel en modo prueba para verificar que tiene solución">🔒 Sin verificar</span>
+      <button id="btn-submit-level" type="button" class="btn btn-submit-level" data-community-only="true" disabled
+        title="Primero superá tu nivel en ▶ JUGAR para poder enviarlo">📤 ENVIAR NIVEL</button>
+
+      <!-- 5. Previsualización y Prueba de Nivel -->
+      <select id="select-preview-difficulty" data-admin-only="true" class="props-select"
+        style="width: auto; height: 32px; font-size: 11px; padding: 2px 8px; font-weight: bold; background: var(--bg-section); border: 1px solid var(--border); color: #fff; cursor: pointer;"
+        title="Dificultad de la prueba">
+        <option value="challenge">Desafío</option>
+        <option value="relaxed">Relajado</option>
+      </select>
+      <button id="btn-play-level" type="button" class="btn btn-primary" title="Probar/Jugar este nivel directamente"
+        style="font-weight: bold; background: #27AE60; border-color: #27AE60;">▶ JUGAR</button>
+    </header>
+
+    <!-- ── Palette panel ── -->
+    <aside id="panel-palette" role="complementary" aria-label="Paleta de elementos">
+
+      <!-- 1. Configuración del Pack -->
+      <details class="palette-accordion" open>
+        <summary id="summary-pack-config">Configuración del pack</summary>
+        <div class="palette-accordion-content">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div class="props-field" data-admin-only="true">
+              <label class="props-label" for="input-pack-id">PACK ID</label>
+              <input id="input-pack-id" class="props-input" type="text" value="galaxia-alfa" style="height: 26px;" />
+            </div>
+            <div class="props-field">
+              <label id="label-pack-name" class="props-label" for="input-pack-name">NOMBRE</label>
+              <input id="input-pack-name" class="props-input" type="text" value="Galaxia Alfa" style="height: 26px;" />
+            </div>
+            <div style="display: flex; gap: 4px;" data-admin-only="true">
+              <div class="props-field" style="flex: 1;">
+                <label class="props-label" for="input-pack-version" title="Versión del paquete de niveles (ej. 1.0.0)."
+                  style="cursor: help;">VER. PACK ⓘ</label>
+                <input id="input-pack-version" class="props-input" type="text" value="1.0.0" style="height: 26px;" />
+              </div>
+              <div class="props-field" style="flex: 1;">
+                <label class="props-label" for="input-req-version"
+                  title="Versión mínima del juego requerida (ej. 1.0.0)." style="cursor: help;">REQ. JUEGO ⓘ</label>
+                <input id="input-req-version" class="props-input" type="text" value="1.0.0" style="height: 26px;" />
+              </div>
+            </div>
+            <div class="props-field" data-admin-only="true">
+              <label class="props-label" for="input-pack-prereq"
+                title="ID del pack predecesor requerido para desbloquear este pack (opcional, ej. galaxia-alfa)."
+                style="cursor: help;">PACK PREDECESOR ⓘ</label>
+              <input id="input-pack-prereq" class="props-input" type="text" placeholder="Ninguno (desbloqueado)"
+                style="height: 26px;" />
+            </div>
+            <div class="props-field">
+              <label id="label-pack-desc" class="props-label" for="input-pack-desc">DESCRIPCIÓN</label>
+              <input id="input-pack-desc" class="props-input" type="text" value="Descripción..."
+                style="height: 26px;" />
+            </div>
+            <div class="props-field">
+              <label class="props-label" for="select-pack-bg">COLOR DE FONDO</label>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="pack-bg-current-swatch"
+                  style="width: 22px; height: 22px; border-radius: 4px; border: 1.5px solid #3A608C; background-color: #0B1019; flex-shrink: 0; box-shadow: 0 0 6px rgba(0,0,0,0.6);"
+                  title="Color de fondo del pack"></span>
+                <select id="select-pack-bg" class="props-select" style="flex: 1; height: 28px; cursor: pointer;">
+                  <option value="#0B1019">Azul Cósmico (Orig)</option>
+                  <option value="#0E0C1C">Índigo Abisal</option>
+                  <option value="#071417">Verde Petróleo Abisal</option>
+                  <option value="#081510">Verde Tóxico Abisal</option>
+                  <option value="#101116">Grafito Cósmico</option>
+                  <option value="#140E12">Granate Cósmico</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2. Efectos Visuales -->
+      <details class="palette-accordion">
+        <summary>Efectos Visuales</summary>
+        <div class="palette-accordion-content">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div class="vfx-section-title" style="margin-top: 0;">Fondo (Ambientales)</div>
+
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-atmospheres" style="margin: 0;">Atmósferas</label>
+                <span id="val-vfx-atmospheres" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Intensidad</span>
+                <input type="range" id="rng-vfx-atmospheres" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+            </div>
+
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-dust" style="margin: 0;">Polvo Cósmico</label>
+                <span id="val-vfx-dust" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Cantidad</span>
+                <input type="range" id="rng-vfx-dust" min="-10" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+            </div>
+
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-nebula" style="margin: 0;">Nebulosas</label>
+                <span id="val-vfx-nebula" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Intensidad</span>
+                <input type="range" id="rng-vfx-nebula" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+            </div>
+
+            <!-- 1. Auroras Cósmicas -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-aurora" style="margin: 0;">Auroras Cósmicas</label>
+                <span id="val-vfx-aurora" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-aurora" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-aurora" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Separación</span>
+                  <input type="range" id="rng-vfx-aurora-sep" min="40" max="360" step="20" value="140"
+                    style="flex: 1;" />
+                  <span id="val-vfx-aurora-sep" class="vfx-value-badge">140px</span>
+                </div>
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Velocidad</span>
+                  <input type="range" id="rng-vfx-aurora-speed" min="-5" max="5" step="1" value="2" style="flex: 1;" />
+                  <span id="val-vfx-aurora-speed" class="vfx-value-badge">2</span>
+                </div>
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Ángulo</span>
+                  <input type="range" id="rng-vfx-aurora-angle" min="-90" max="90" step="15" value="0"
+                    style="flex: 1;" />
+                  <span id="val-vfx-aurora-angle" class="vfx-value-badge">0°</span>
+                </div>
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Tema</span>
+                  <select id="sel-vfx-aurora-theme" class="vfx-subselect">
+                    <option value="cyan">Cian</option>
+                    <option value="violet">Violeta</option>
+                    <option value="emerald">Esmeralda</option>
+                    <option value="solar">Solar</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Lluvia de Meteoritos -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-meteor" style="margin: 0;">Lluvia Meteoritos</label>
+                <span id="val-vfx-meteor" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Cantidad</span>
+                <input type="range" id="rng-vfx-meteor" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-meteor" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Ángulo</span>
+                  <input type="range" id="rng-vfx-meteor-angle" min="-180" max="180" step="15" value="45"
+                    style="flex: 1;" />
+                  <span id="val-vfx-meteor-angle" class="vfx-value-badge">45°</span>
+                </div>
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Velocidad</span>
+                  <input type="range" id="rng-vfx-meteor-speed" min="1" max="10" step="1" value="5" style="flex: 1;" />
+                  <span id="val-vfx-meteor-speed" class="vfx-value-badge">5</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Pulsos Gravitacionales -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-gpulse" style="margin: 0;">Pulsos Gravit.</label>
+                <span id="val-vfx-gpulse" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-gpulse" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-gpulse" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Frecuencia</span>
+                  <input type="range" id="rng-vfx-gpulse-freq" min="1" max="10" step="1" value="5" style="flex: 1;" />
+                  <span id="val-vfx-gpulse-freq" class="vfx-value-badge">5</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Relámpagos de Nebulosa -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-lightning" style="margin: 0;">Relámpagos Neb.</label>
+                <span id="val-vfx-lightning" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-lightning" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-lightning" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Frecuencia</span>
+                  <input type="range" id="rng-vfx-lightning-freq" min="1" max="10" step="1" value="5"
+                    style="flex: 1;" />
+                  <span id="val-vfx-lightning-freq" class="vfx-value-badge">5</span>
+                </div>
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Tema</span>
+                  <select id="sel-vfx-lightning-theme" class="vfx-subselect">
+                    <option value="electric">Eléctrico</option>
+                    <option value="violet">Violeta</option>
+                    <option value="amber">Ámbar</option>
+                    <option value="crimson">Carmesí</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Grilla Espacial -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-grid" style="margin: 0;">Grilla Espacial</label>
+                <span id="val-vfx-grid" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-grid" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-grid" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Barrido</span>
+                  <input type="range" id="rng-vfx-grid-scan" min="-10" max="10" step="1" value="3" style="flex: 1;" />
+                  <span id="val-vfx-grid-scan" class="vfx-value-badge">+3 ↓</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vfx-section-title">Primer Plano (Overlay)</div>
+
+            <!-- 7. Polvo de Primer Plano -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-fg-dust" style="margin: 0;">Polvo 1er Plano</label>
+                <span id="val-vfx-fg-dust" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Cantidad</span>
+                <input type="range" id="rng-vfx-fg-dust" min="-10" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+            </div>
+
+            <!-- 8. Viñeta Viva -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-vignette" style="margin: 0;">Viñeta Viva</label>
+                <span id="val-vfx-vignette" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-vignette" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-vignette" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Tema</span>
+                  <select id="sel-vfx-vignette-theme" class="vfx-subselect">
+                    <option value="cold">Frío</option>
+                    <option value="warm">Cálido</option>
+                    <option value="toxic">Tóxico</option>
+                    <option value="abyssal">Abisal</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9. Light Leaks -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-light-leak" style="margin: 0;">Rayos de Luz</label>
+                <span id="val-vfx-light-leak" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Opacidad</span>
+                <input type="range" id="rng-vfx-light-leak" min="0" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-light-leak" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Esquina</span>
+                  <select id="sel-vfx-light-leak-corner" class="vfx-subselect">
+                    <option value="top-left">Sup. Izquierda</option>
+                    <option value="top-right">Sup. Derecha</option>
+                    <option value="bottom-left">Inf. Izquierda</option>
+                    <option value="bottom-right">Inf. Derecha</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. Esporas en Bordes -->
+            <div class="vfx-row">
+              <div class="vfx-row-header">
+                <label class="props-label" for="rng-vfx-edge-spores" style="margin: 0;">Esporas Bordes</label>
+                <span id="val-vfx-edge-spores" class="vfx-value-badge">0 (Off)</span>
+              </div>
+              <div class="vfx-subrow">
+                <span class="vfx-sublabel">Cantidad</span>
+                <input type="range" id="rng-vfx-edge-spores" min="-10" max="10" step="1" value="0" style="flex: 1;" />
+              </div>
+              <div id="sub-vfx-edge-spores" class="vfx-subcontrols">
+                <div class="vfx-subrow">
+                  <span class="vfx-sublabel">Tema</span>
+                  <select id="sel-vfx-edge-spores-theme" class="vfx-subselect">
+                    <option value="cyan">Cian</option>
+                    <option value="gold">Dorado</option>
+                    <option value="emerald">Esmeralda</option>
+                    <option value="magenta">Magenta</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 2.1 Tormenta Cósmica (visible cuando tipo de nivel es cosmic_storm) -->
+      <details class="palette-accordion" id="accordion-storm-config" open
+        style="display: none; border-color: rgba(72, 202, 228, 0.4);">
+        <summary style="color: #48CAE4;">🌪️ Tormenta Cósmica</summary>
+        <div class="palette-accordion-content">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+
+            <!-- Velocidad y Demora Inicial -->
+            <div style="display: flex; gap: 6px;">
+              <div class="props-field" style="flex: 1;">
+                <label class="props-label" for="input-storm-speed-panel" style="color: #48CAE4;"
+                  title="Velocidad de avance en píxeles por segundo">VELOCIDAD</label>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <input id="input-storm-speed-panel" type="number" class="props-input" min="10" max="300" step="5"
+                    value="65" style="height: 26px; flex: 1; border-color: #48CAE4;" />
+                  <span style="font-size: 10px; color: #8B949E;">px/s</span>
+                </div>
+              </div>
+              <div class="props-field" style="flex: 1;">
+                <label class="props-label" for="input-storm-delay-panel" style="color: #48CAE4;"
+                  title="Tiempo de espera antes de comenzar a subir">DEMORA (DELAY)</label>
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <input id="input-storm-delay-panel" type="number" class="props-input" min="0" max="60" step="0.5"
+                    value="0" style="height: 26px; flex: 1; border-color: #48CAE4;" />
+                  <span style="font-size: 10px; color: #8B949E;">s</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selector de Tema / Color -->
+            <div class="props-field">
+              <label class="props-label" for="select-storm-theme" style="color: #48CAE4;">COLOR / TEMA</label>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="storm-theme-current-swatch"
+                  style="width: 22px; height: 22px; border-radius: 4px; border: 1.5px solid #FFE066; background-color: #FF6B35; flex-shrink: 0; box-shadow: 0 0 8px rgba(255, 107, 53, 0.4);"
+                  title="Color y resplandor del tema"></span>
+                <select id="select-storm-theme" class="props-select" style="flex: 1; height: 28px; cursor: pointer;">
+                  <option value="solar">🔥 Plasma Solar</option>
+                  <option value="electric">⚡ Cian Eléctrico</option>
+                  <option value="void">🔮 Púrpura Abisal</option>
+                  <option value="emerald">❇️ Esmeralda Abisal</option>
+                  <option value="dark">🌪️ Gris Cósmico</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Efecto 1: Cresta Ondulante -->
+            <div style="margin-top: 4px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <label class="props-label" for="rng-storm-waves" style="margin: 0; cursor: pointer;"
+                  title="Intensidad de ondulaciones senoidales en el frente">Ondas en Cresta</label>
+                <span id="val-storm-waves"
+                  style="font-size: 10px; color: #48CAE4; font-weight: bold; width: 26px; text-align: right;">4</span>
+              </div>
+              <div class="props-field" style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                <input type="range" id="rng-storm-waves" min="0" max="10" value="4" style="flex: 1;"
+                  title="0 = plano (inactivo), 10 = máxima turbulencia" />
+              </div>
+            </div>
+
+            <!-- Efecto 2: Micro-rayos en Cresta -->
+            <div style="margin-top: 4px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <label class="props-label" for="rng-storm-lightning" style="margin: 0; cursor: pointer;"
+                  title="Descargas eléctricas ramificadas en el frente de choque">Rayos / Descargas</label>
+                <span id="val-storm-lightning"
+                  style="font-size: 10px; color: #48CAE4; font-weight: bold; width: 26px; text-align: right;">3</span>
+              </div>
+              <div class="props-field" style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                <input type="range" id="rng-storm-lightning" min="0" max="10" value="3" style="flex: 1;"
+                  title="0 = inactivo, 10 = tormenta eléctrica continua" />
+              </div>
+            </div>
+
+            <!-- Efecto 3: Chispas / Ascuas Cósmicas -->
+            <div style="margin-top: 4px;">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <label class="props-label" for="rng-storm-embers" style="margin: 0; cursor: pointer;"
+                  title="Partículas ardientes de materia expulsadas hacia arriba">Chispas / Ascuas</label>
+                <span id="val-storm-embers"
+                  style="font-size: 10px; color: #48CAE4; font-weight: bold; width: 26px; text-align: right;">2</span>
+              </div>
+              <div class="props-field" style="display: flex; align-items: center; gap: 6px; margin-top: 2px;">
+                <input type="range" id="rng-storm-embers" min="0" max="10" value="2" style="flex: 1;"
+                  title="0 = inactivo, 10 = lluvia densa de ascuas" />
+              </div>
+            </div>
+
+            <!-- Modo Relajado (Opcional) -->
+            <details class="palette-accordion" id="accordion-storm-relaxed" data-admin-only="true"
+              style="margin-top: 6px; border: 1px solid rgba(79, 195, 247, 0.35); border-radius: 4px; background: rgba(79, 195, 247, 0.04);">
+              <summary style="font-size: 10px; color: #4FC3F7; font-weight: bold; cursor: pointer; padding: 4px 6px;">🌟
+                MODO RELAJADO (OPCIONAL)</summary>
+              <div style="padding: 6px; display: flex; flex-direction: column; gap: 6px;">
+                <div style="display: flex; gap: 6px;">
+                  <div class="props-field" style="flex: 1;">
+                    <label class="props-label" for="input-storm-relaxed-speed" style="color: #4FC3F7; font-size: 9px;"
+                      title="Velocidad en modo relajado (vacío = hereda normal)">VEL. RELAJADA</label>
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                      <input id="input-storm-relaxed-speed" type="number" class="props-input" min="10" max="300"
+                        step="5" placeholder="Igual a normal"
+                        style="height: 24px; flex: 1; border-color: rgba(79, 195, 247, 0.5); font-size: 11px;" />
+                      <span style="font-size: 9px; color: #8B949E;">px/s</span>
+                    </div>
+                  </div>
+                  <div class="props-field" style="flex: 1;">
+                    <label class="props-label" for="input-storm-relaxed-delay" style="color: #4FC3F7; font-size: 9px;"
+                      title="Demora en modo relajado (vacío = hereda normal)">DEMORA RELAJADA</label>
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                      <input id="input-storm-relaxed-delay" type="number" class="props-input" min="0" max="60"
+                        step="0.5" placeholder="Igual a normal"
+                        style="height: 24px; flex: 1; border-color: rgba(79, 195, 247, 0.5); font-size: 11px;" />
+                      <span style="font-size: 9px; color: #8B949E;">s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </details>
+
+      <!-- 3. Planetas -->
+      <details class="palette-accordion" open>
+        <summary>Planetas</summary>
+        <div class="palette-accordion-content">
+          <div class="palette-grid">
+            <div class="palette-item" data-tool="start" role="button" tabindex="0" aria-label="Planeta de inicio"
+              title="Planeta de inicio: desde aquí despega la nave (1 por nivel)">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="start"></canvas>
+              <span class="palette-label">INICIO</span>
+            </div>
+            <div class="palette-item" data-tool="attract" role="button" tabindex="0" aria-label="Planeta atractor"
+              title="Planeta atractor: atrae la nave hacia su órbita gravitacional">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="attract"></canvas>
+              <span class="palette-label">ATRACTOR</span>
+            </div>
+            <div class="palette-item" data-tool="repel" role="button" tabindex="0" aria-label="Planeta repulsor"
+              title="Planeta repulsor: empuja y desvía la nave lejos de su superficie">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="repel"></canvas>
+              <span class="palette-label">REPULSOR</span>
+            </div>
+            <div class="palette-item" data-tool="pulse" role="button" tabindex="0" aria-label="Planeta pulsante"
+              title="Planeta pulsante: su radio de gravedad se expande y contrae rítmicamente">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="pulse"></canvas>
+              <span class="palette-label">PULSO</span>
+            </div>
+            <div class="palette-item" data-tool="overloaded" role="button" tabindex="0"
+              aria-label="Planeta sobrecargado"
+              title="Planeta sobrecargado: dispara la nave tras permanecer poco tiempo en órbita">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="overloaded"></canvas>
+              <span class="palette-label">SOBRECARGA</span>
+            </div>
+            <div class="palette-item" data-tool="blackHole" role="button" tabindex="0" aria-label="Agujero negro"
+              title="Agujero negro: gravedad intensa que succiona la nave si entra demasiado cerca">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="blackHole"></canvas>
+              <span class="palette-label">AGUJ. NEGRO</span>
+            </div>
+            <div class="palette-item" data-tool="shield" role="button" tabindex="0" aria-label="Planeta escudo"
+              title="Planeta escudo: otorga un escudo de plasma protector a la nave">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="shield"></canvas>
+              <span class="palette-label">ESCUDO</span>
+            </div>
+            <div class="palette-item" data-tool="capsule" role="button" tabindex="0" aria-label="Planeta cápsula"
+              title="Planeta cápsula: cuerpo alargado que guía la nave en un tramo recto">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="capsule"></canvas>
+              <span class="palette-label">CÁPSULA</span>
+            </div>
+            <div class="palette-item" data-tool="goal" role="button" tabindex="0" aria-label="Planeta meta"
+              title="Planeta meta: objetivo final para completar el nivel (1 por nivel)" style="grid-column: span 2;">
+              <canvas class="palette-planet-preview" width="32" height="32" data-planet-preview="goal"></canvas>
+              <span class="palette-label">META</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 4. Coleccionables -->
+      <details class="palette-accordion">
+        <summary>Coleccionables</summary>
+        <div class="palette-accordion-content">
+          <div class="palette-grid">
+            <div class="palette-item" data-tool="star" role="button" tabindex="0" aria-label="Estrella coleccionable"
+              title="Estrella coleccionable (2 por nivel)" style="grid-column: span 2;">
+              <canvas class="palette-element-preview" width="64" height="64" data-element-preview="star"></canvas>
+              <span class="palette-label">ESTRELLA</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 5. Obstáculos -->
+      <details class="palette-accordion">
+        <summary>Obstáculos</summary>
+        <div class="palette-accordion-content">
+          <div class="palette-grid">
+            <div class="palette-item" data-tool="orbital" role="button" tabindex="0" aria-label="Enemigo orbital"
+              title="Enemigo orbital: gira alrededor del planeta más cercano (se puede arrastrar su órbita)">
+              <canvas class="palette-element-preview" width="64" height="64" data-element-preview="orbital"></canvas>
+              <span class="palette-label">ORBITAL</span>
+            </div>
+            <div class="palette-item" data-tool="asteroidBelt" role="button" tabindex="0"
+              aria-label="Cinturón de asteroides" title="Cinturón de asteroides: corriente de rocas configurable">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="asteroidBelt"></canvas>
+              <span class="palette-label">ASTEROIDES</span>
+            </div>
+            <div class="palette-item" data-tool="plasmaBarrier" role="button" tabindex="0"
+              aria-label="Barrera de plasma" title="Barrera de plasma: rayo destructivo entre dos puntos">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="plasmaBarrier"></canvas>
+              <span class="palette-label">PLASMA</span>
+            </div>
+            <div class="palette-item" data-tool="portalPair" role="button" tabindex="0" aria-label="Portales cuánticos"
+              title="Par de portales vinculados que teletransportan la nave">
+              <canvas class="palette-element-preview" width="64" height="64" data-element-preview="portalPair"></canvas>
+              <span class="palette-label">PORTAL</span>
+            </div>
+            <div class="palette-item" data-tool="windCurrent" role="button" tabindex="0"
+              aria-label="Corriente de viento"
+              title="Corriente de viento que empuja y desvía la trayectoria de la nave">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="windCurrent"></canvas>
+              <span class="palette-label">VIENTO</span>
+            </div>
+            <div class="palette-item" data-tool="kamikazeDrone" role="button" tabindex="0" aria-label="Dron kamikaze"
+              title="Satélite kamikaze que detecta y persigue a la nave en su radio de visión">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="kamikazeDrone"></canvas>
+              <span class="palette-label">KAMIKAZE</span>
+            </div>
+            <div class="palette-item" data-tool="parasiteDrone" role="button" tabindex="0"
+              aria-label="Dron parásito EMP" title="Dron parásito EMP adherido a un planeta que desactiva sus órbitas">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="parasiteDrone"></canvas>
+              <span class="palette-label">PARÁSITO</span>
+            </div>
+            <div class="palette-item" data-tool="anchorProbe" role="button" tabindex="0" aria-label="Sonda de anclaje"
+              title="Sonda desplegable en vuelo que crea un punto de anclaje temporal">
+              <canvas class="palette-element-preview" width="64" height="64"
+                data-element-preview="anchorProbe"></canvas>
+              <span class="palette-label">SONDA</span>
+            </div>
+            <div class="palette-item" data-tool="boss" data-admin-only="true" role="button" tabindex="0"
+              aria-label="Jefe" title="Jefe final de galaxia (solo modo administrador)">
+              <canvas class="palette-element-preview" width="64" height="64" data-element-preview="boss"></canvas>
+              <span class="palette-label">JEFE</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </aside>
+
+    <!-- ── Canvas ── -->
+    <main id="panel-canvas" role="main" aria-label="Canvas del nivel" style="position: relative;">
+      <span id="canvas-label">VISTA DEL NIVEL</span>
+      <canvas id="level-canvas" role="img" aria-label="Canvas interactivo del nivel"></canvas>
+      <div id="game-preview-container"></div>
+      <div id="toast-container" aria-live="polite"></div>
+      <div id="canvas-bottom-bar">
+        <div id="status-bar" role="status" aria-live="polite">✓ Nivel válido</div>
+        <div id="oob-banner" class="oob-banner" style="display: none;" role="alert">
+          <span id="oob-banner-text">⚠ 0 fuera del nivel</span>
+          <button id="btn-clear-oob" type="button" class="btn btn-danger oob-clear-btn">🧹 Borrar fuera del
+            nivel</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── Properties panel ── -->
+    <aside id="panel-props" role="complementary" aria-label="Propiedades del elemento seleccionado">
+      <p class="props-section-title">PROPIEDADES</p>
+      <div id="props-content">
+        <p class="props-empty">Seleccioná un elemento en el canvas o colocá uno nuevo con la paleta.</p>
+      </div>
+    </aside>
+
+    <!-- ── Mobile Warning Banner ── -->
+    <div id="mobile-warning-banner" class="mobile-warning-banner" role="alert">
+      <span>💻 Para una mejor experiencia, te recomendamos usar este editor desde una computadora.</span>
+      <button id="btn-dismiss-mobile-banner" type="button" class="btn" aria-label="Cerrar aviso">✕</button>
+    </div>
+
+    <!-- ── Help Modal ── -->
+    <div id="help-modal" class="editor-modal-backdrop" style="display: none;" role="dialog" aria-modal="true"
+      aria-labelledby="help-modal-title">
+      <div class="editor-modal-card">
+        <div class="editor-modal-header">
+          <h2 id="help-modal-title">Guía rápida y controles</h2>
+          <button id="btn-close-help-modal" type="button" class="btn editor-modal-close"
+            aria-label="Cerrar ayuda">✕</button>
+        </div>
+        <div class="editor-modal-body">
+          <p class="editor-modal-lead">
+            Colocá un planeta de <strong>INICIO</strong>, uno de <strong>META</strong>, y los obstáculos o estrellas que
+            quieras.
+            Cuando tu nivel esté listo, probalo con <strong>▶ JUGAR</strong> y superalo para verificarlo.
+          </p>
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th>Atajo / Acción</th>
+                <th>Función</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>Click</kbd> en paleta + canvas</td>
+                <td>Colocar un nuevo elemento</td>
+              </tr>
+              <tr>
+                <td><kbd>Arrastrar</kbd></td>
+                <td>Mover elemento (o cambiar órbita de un orbital)</td>
+              </tr>
+              <tr>
+                <td><kbd>Alt/Cmd</kbd> + arrastrar</td>
+                <td>Duplicar el elemento (excepto Inicio, Meta y Parásito)</td>
+              </tr>
+              <tr>
+                <td><kbd>Shift</kbd> al arrastrar</td>
+                <td>Bloquear movimiento en eje X/Y o ajustar ángulo (15°) en orbitales</td>
+              </tr>
+              <tr>
+                <td><kbd>Cmd/Ctrl</kbd> + <kbd>Z</kbd></td>
+                <td>Deshacer cambio</td>
+              </tr>
+              <tr>
+                <td><kbd>Cmd/Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td>
+                <td>Rehacer cambio</td>
+              </tr>
+              <tr>
+                <td><kbd>Q</kbd> / <kbd>W</kbd> + rueda</td>
+                <td>Ajustar radio sólido / radio de gravedad (planetas) o visión (kamikaze)</td>
+              </tr>
+              <tr>
+                <td><kbd>E</kbd> / <kbd>R</kbd> + rueda</td>
+                <td>Ajustar largo/compresión o rotación (cápsula, pulso, portales)</td>
+              </tr>
+              <tr>
+                <td><kbd>Supr</kbd> / <kbd>Backspace</kbd></td>
+                <td>Eliminar el elemento seleccionado</td>
+              </tr>
+              <tr>
+                <td><kbd>Esc</kbd></td>
+                <td>Soltar herramienta y deseleccionar</td>
+              </tr>
+              <tr>
+                <td><kbd>Click derecho</kbd> al arrastrar</td>
+                <td>Cancelar el arrastre actual</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="editor-modal-footer">
+          <button id="btn-ok-help-modal" type="button" class="btn btn-primary">Entendido</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Submit Level Modal (Community Mode) ── -->
+    <div id="submit-level-modal" class="editor-modal-backdrop" style="display: none;" role="dialog" aria-modal="true"
+      aria-labelledby="submit-modal-title">
+      <div class="editor-modal-card">
+        <div class="editor-modal-header">
+          <h2 id="submit-modal-title">Enviar nivel a la comunidad</h2>
+          <button id="btn-close-submit-modal" type="button" class="btn editor-modal-close"
+            aria-label="Cerrar envío">✕</button>
+        </div>
+        <div class="editor-modal-body">
+          <div class="submit-summary-box">
+            <div class="submit-summary-row">
+              <span>Nivel</span>
+              <strong id="submit-summary-name">—</strong>
+            </div>
+            <div class="submit-summary-row">
+              <span>Tipo</span>
+              <strong id="submit-summary-type">Normal</strong>
+            </div>
+            <div class="submit-summary-row">
+              <span>Dimensiones</span>
+              <strong id="submit-summary-size">400 × 800 px</strong>
+            </div>
+            <div class="submit-summary-row">
+              <span>Elementos</span>
+              <strong id="submit-summary-elements">0 planetas · 0 estrellas · 0 obstáculos</strong>
+            </div>
+            <div class="submit-summary-row">
+              <span>Verificación</span>
+              <span class="verification-badge is-verified">✓ Verificado en prueba</span>
+            </div>
+          </div>
+          <div class="props-field" style="margin-top: 12px;">
+            <label class="props-label" for="input-submit-author">TU ALIAS DE CREADOR (OPCIONAL)</label>
+            <input id="input-submit-author" type="text" class="props-input" maxlength="32"
+              placeholder="Ej: PilotoOrbital" />
+          </div>
+
+          <section id="submit-auth-section" class="submit-auth-card" aria-label="Cuenta de Orbitar">
+            <div id="submit-auth-unavailable" class="submit-phase-note" style="display: none; margin-top: 0;">
+              El envío de niveles no está disponible en este entorno (Firebase no está configurado).
+            </div>
+
+            <div id="submit-auth-form" style="display: none;">
+              <p class="submit-auth-hint">Iniciá sesión con tu cuenta verificada de <strong>Orbitar</strong> para enviar
+                tu nivel. Tu progreso del juego no se modifica.</p>
+              <div class="submit-auth-tabs" role="tablist">
+                <button id="btn-auth-tab-login" type="button" class="submit-auth-tab is-active" role="tab">Iniciar
+                  sesión</button>
+                <button id="btn-auth-tab-register" type="button" class="submit-auth-tab" role="tab">Crear
+                  cuenta</button>
+              </div>
+              <div class="props-field">
+                <label class="props-label" for="input-auth-email">EMAIL</label>
+                <input id="input-auth-email" type="email" class="props-input" placeholder="tu@email.com"
+                  autocomplete="email" />
+              </div>
+              <div class="props-field" style="margin-top: 8px;">
+                <label class="props-label" for="input-auth-password">CONTRASEÑA</label>
+                <input id="input-auth-password" type="password" class="props-input" placeholder="••••••"
+                  autocomplete="current-password" />
+              </div>
+              <div class="submit-auth-actions">
+                <button id="btn-auth-forgot" type="button" class="submit-link-btn">¿Olvidaste tu contraseña?</button>
+                <button id="btn-auth-submit" type="button" class="btn btn-primary">Iniciar sesión</button>
+              </div>
+            </div>
+
+            <div id="submit-auth-unverified" style="display: none;">
+              <p class="submit-auth-hint">
+                Tu cuenta (<strong id="submit-auth-unverified-email"></strong>) todavía no está verificada. Confirmá el
+                enlace que te enviamos por email.
+              </p>
+              <div class="submit-auth-actions" style="justify-content: flex-start; flex-wrap: wrap;">
+                <button id="btn-auth-check-verified" type="button" class="btn btn-success">Ya verifiqué mi
+                  email</button>
+                <button id="btn-auth-resend" type="button" class="btn">Reenviar correo</button>
+                <button id="btn-auth-signout" type="button" class="submit-link-btn">Cerrar sesión</button>
+              </div>
+            </div>
+
+            <div id="submit-auth-verified" class="submit-auth-verified" style="display: none;">
+              <div>
+                <span class="verification-badge is-verified">✓ Cuenta verificada</span>
+                <span id="submit-auth-verified-email" class="submit-auth-email"></span>
+              </div>
+              <button id="btn-auth-switch" type="button" class="submit-link-btn">Cambiar cuenta</button>
+            </div>
+
+            <div id="submit-auth-error" class="submit-auth-error" style="display: none;" role="alert"></div>
+          </section>
+
+          <div id="submit-feedback-box" style="display: none; margin-top: 10px;" role="status"></div>
+        </div>
+        <div class="editor-modal-footer">
+          <button id="btn-cancel-submit-modal" type="button" class="btn">Cancelar</button>
+          <button id="btn-confirm-submit-level" type="button" class="btn btn-submit-level" disabled>📤 Enviar
+            nivel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+
+</html>

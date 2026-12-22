@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Armadura metálica agresiva en alerta -->
+    <linearGradient id="awakeHullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#313E54" />
+      <stop offset="45%" stop-color="#1E2636" />
+      <stop offset="100%" stop-color="#101522" />
+    </linearGradient>
+
+    <linearGradient id="awakeWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A364B" />
+      <stop offset="100%" stop-color="#131926" />
+    </linearGradient>
+
+    <!-- Halo del ojo carmesí despierto -->
+    <radialGradient id="awakeEyeHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF3355" stop-opacity="0.75" />
+      <stop offset="60%" stop-color="#FF3355" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#FF3355" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Iris cibernético incandescente -->
+    <radialGradient id="awakeIrisGrad" cx="46%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="28%" stop-color="#FF9EB0" />
+      <stop offset="65%" stop-color="#FF3355" />
+      <stop offset="100%" stop-color="#7A001C" />
+    </radialGradient>
+
+    <!-- Pluma del propulsor trasero carmesí -->
+    <radialGradient id="awakeThrusterGrad" cx="50%" cy="22%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="30%" stop-color="#FF8FA3" stop-opacity="0.95" />
+      <stop offset="62%" stop-color="#FF3355" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#FF3355" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- 1. Pluma de propulsor activa (apunta hacia abajo; la proa mira hacia arriba -90°) -->
+    <ellipse cx="32" cy="56" rx="8.5" ry="7.5" fill="url(#awakeThrusterGrad)" />
+    <ellipse cx="32" cy="53.5" rx="4" ry="4" fill="#FFFFFF" opacity="0.92" />
+
+    <!-- 2. Aletas laterales desplegadas hacia afuera con filos carmesí -->
+    <polygon points="17,24 4,34 6,46 18,42"
+      fill="url(#awakeWingGrad)"
+      stroke="#FF3355"
+      stroke-width="1.8" />
+    <line x1="7" y1="35" x2="15" y2="30" stroke="#FF8FA3" stroke-width="1.2" opacity="0.85" />
+
+    <polygon points="47,24 60,34 58,46 46,42"
+      fill="url(#awakeWingGrad)"
+      stroke="#FF3355"
+      stroke-width="1.8" />
+    <line x1="57" y1="35" x2="49" y2="30" stroke="#FF8FA3" stroke-width="1.2" opacity="0.85" />
+
+    <!-- 3. Cuerpo / Proa ofensiva del guardián apuntando hacia arriba -->
+    <polygon points="32,5 47,20 49,40 40,51 24,51 15,40 17,20"
+      fill="url(#awakeHullGrad)"
+      stroke="#FF4D6A"
+      stroke-width="2" />
+
+    <!-- Reflejo de luz en la proa -->
+    <polyline points="20,21 32,8 44,21" fill="none" stroke="#FF9EB0" stroke-width="1.5" opacity="0.85" />
+
+    <!-- 4. Ojo cibernético completamente abierto -->
+    <circle cx="32" cy="31" r="16" fill="url(#awakeEyeHalo)" />
+    <circle cx="32" cy="31" r="12.5" fill="#090C12" stroke="#FF3355" stroke-width="2" />
+
+    <!-- Iris luminoso y pupila/mira central -->
+    <circle cx="32" cy="31" r="8.8" fill="url(#awakeIrisGrad)" />
+    <!-- Pupila vertical/diamante de depredador -->
+    <polygon points="32,25.5 34.4,31 32,36.5 29.6,31" fill="#3A0010" />
+    <!-- Brillo especular -->
+    <circle cx="29.2" cy="28" r="2.1" fill="#FFFFFF" opacity="0.95" />
+
+    <!-- Tobera trasera -->
+    <polygon points="25,49 39,49 36,53 28,53" fill="#121824" stroke="#FF3355" stroke-width="1.4" />
+  </g>
+</svg>

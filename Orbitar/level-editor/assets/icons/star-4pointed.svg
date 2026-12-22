@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5A0" />
+      <stop offset="50%" stop-color="#F1E05A" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+  </defs>
+  <!-- Full 4-pointed star with thick waist (inner ratio ~0.42) -->
+  <path d="M 32 2 
+           L 40.5 23.5 
+           L 62 32 
+           L 40.5 40.5 
+           L 32 62 
+           L 23.5 40.5 
+           L 2 32 
+           L 23.5 23.5 Z" 
+        fill="url(#starGrad)" 
+        stroke="#FFF8C5" 
+        stroke-width="1.5" 
+        stroke-linejoin="round" />
+</svg>
