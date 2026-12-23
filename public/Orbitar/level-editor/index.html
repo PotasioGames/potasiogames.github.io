@@ -5,8 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orbitar · Level Editor</title>
-  <script type="module" crossorigin src="./assets/index-CiJSZR7d.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-dEI4tV99.css">
+  <script type="module" crossorigin src="./assets/index-D3WS4xm9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B8YEH3H7.css">
 </head>
 
 <body>
@@ -15,110 +15,17 @@
     <!-- ── Toolbar ── -->
     <header id="toolbar" role="toolbar" aria-label="Barra de herramientas del editor">
       <!-- 1. Menú Desplegable de Archivo (Extremo izquierdo estándar) -->
-      <div class="dropdown" id="dropdown-file-menu" data-admin-only="true">
-        <button id="btn-file-menu-toggle" type="button" class="btn btn-primary" aria-haspopup="true"
-          aria-expanded="false" title="Opciones de archivo, importación y exportación">
-          💾 ARCHIVO ▾
-        </button>
-        <div class="dropdown-menu dropdown-menu-left" id="file-dropdown-content" role="menu"
-          aria-label="Menú de archivo">
-          <button id="btn-import" type="button" class="dropdown-item" role="menuitem">
-            <span style="font-size: 14px;">📥</span> Importar Pack / Nivel...
-          </button>
-          <button id="btn-export-pack" type="button" class="dropdown-item" role="menuitem">
-            <span style="font-size: 14px;">💾</span> Exportar Pack Completo (.json)
-          </button>
-          <button id="btn-export-level" type="button" class="dropdown-item" role="menuitem">
-            <span style="font-size: 14px;">📄</span> Exportar Nivel Activo (.json)
-          </button>
-          <div class="dropdown-divider"></div>
-          <button id="btn-reset-pack" type="button" class="dropdown-item dropdown-item-danger" role="menuitem">
-            <span style="font-size: 14px;">✨</span> Nuevo Pack Vacío...
-          </button>
-          <div class="dropdown-divider"></div>
-          <div class="dropdown-header">Herramientas</div>
-          <a href="../modal-tester/index.html" class="dropdown-item" role="menuitem" title="Abrir Probador de Modales">
-            <span style="font-size: 14px;">🪟</span> Modal Tester
-          </a>
-          <a href="../sound-mixer/index.html" class="dropdown-item" role="menuitem"
-            title="Abrir Mezclador de Audio y Laboratorio de Sonido">
-            <span style="font-size: 14px;">🎛️</span> Sound Mixer
-          </a>
-          <a href="../trail-tester/index.html" class="dropdown-item" role="menuitem"
-            title="Abrir Probador de Skins y Trails">
-            <span style="font-size: 14px;">✨</span> Probador de Skins y Trails
-          </a>
-        </div>
-        <input id="import-file-input" type="file" accept=".json" style="display:none"
-          aria-label="Importar archivo JSON" />
-      </div>
+      
 
-      <div class="toolbar-sep" data-admin-only="true"></div>
+      
 
       <!-- 2. Navegación de niveles -->
-      <div id="level-nav" data-admin-only="true" role="group" aria-label="Navegación de niveles">
-        <button id="btn-prev-level" title="Nivel anterior" aria-label="Nivel anterior">‹</button>
-        <span id="level-indicator" aria-live="polite">NIVEL 1 / 1</span>
-        <button id="btn-next-level" title="Nivel siguiente" aria-label="Nivel siguiente">›</button>
-      </div>
+      
 
-      <div class="toolbar-sep" data-admin-only="true"></div>
+      
 
       <!-- 3. Gestión y acciones de nivel -->
-      <div id="level-management-group" data-admin-only="true" class="toolbar-btn-group" role="group"
-        aria-label="Gestión de nivel">
-        <!-- Menú desplegable para añadir/insertar/duplicar nivel -->
-        <div class="dropdown" id="dropdown-add-level">
-          <button id="btn-add-level-toggle" type="button" class="btn btn-success" aria-haspopup="true"
-            aria-expanded="false" title="Opciones para insertar o crear un nivel">
-            ➕ INSERTAR ▾
-          </button>
-          <div class="dropdown-menu dropdown-menu-left" id="add-level-dropdown-content" role="menu"
-            aria-label="Opciones de inserción de nivel">
-            <button id="btn-insert-level-after" type="button" class="dropdown-item" role="menuitem"
-              title="Inserta un nivel vacío inmediatamente después del nivel actual">
-              <span style="font-size: 14px;">➕</span> Insertar después del actual
-            </button>
-            <button id="btn-add-level-end" type="button" class="dropdown-item" role="menuitem"
-              title="Agrega un nivel vacío al final del paquete de niveles">
-              <span style="font-size: 14px;">📑</span> Agregar al final del pack
-            </button>
-            <div class="dropdown-divider"></div>
-            <button id="btn-duplicate-level" type="button" class="dropdown-item" role="menuitem"
-              title="Duplica el nivel activo con todos sus elementos en la siguiente posición">
-              <span style="font-size: 14px;">📋</span> Duplicar nivel actual
-            </button>
-          </div>
-        </div>
-
-        <!-- Menú desplegable para acciones sobre el nivel activo (Copiar, Pegar, Limpiar, Eliminar) -->
-        <div class="dropdown" id="dropdown-level-actions">
-          <button id="btn-level-actions-toggle" type="button" class="btn" aria-haspopup="true" aria-expanded="false"
-            title="Acciones del nivel (copiar, pegar, limpiar, eliminar)">
-            ⚙️ ACCIONES ▾
-          </button>
-          <div class="dropdown-menu dropdown-menu-left" id="level-actions-dropdown-content" role="menu"
-            aria-label="Acciones del nivel">
-            <button id="btn-copy-level" type="button" class="dropdown-item" role="menuitem"
-              title="Copiar nivel activo al portapapeles">
-              <span style="font-size: 14px;">📋</span> Copiar nivel
-            </button>
-            <button id="btn-paste-level" type="button" class="dropdown-item" role="menuitem"
-              title="Pegar nivel copiado en el nivel activo" disabled>
-              <span style="font-size: 14px;">📥</span> Pegar nivel
-            </button>
-            <div class="dropdown-divider"></div>
-            <button id="btn-clear-level" type="button" class="dropdown-item dropdown-item-warning" role="menuitem"
-              title="Vaciar todos los planetas, estrellas y obstáculos del nivel">
-              <span style="font-size: 14px;">🧹</span> Limpiar nivel
-            </button>
-            <button id="btn-delete-level" type="button" class="dropdown-item dropdown-item-danger" role="menuitem"
-              title="Eliminar el nivel actual del pack">
-              <span style="font-size: 14px;">🗑</span> Eliminar nivel
-            </button>
-          </div>
-        </div>
-      </div>
+      
 
       <button id="btn-clear-level-community" type="button" class="btn dropdown-item-warning" data-community-only="true"
         title="Vaciar todos los planetas, estrellas y obstáculos de tu nivel">
@@ -164,7 +71,7 @@
           style="color: var(--text-secondary); font-size: 11px; font-weight: 600;">TIPO</label>
         <select id="select-level-type" class="props-select" style="height: 28px; font-size: 11px;">
           <option value="normal">Normal</option>
-          <option value="boss" data-admin-only="true">Jefe</option>
+          
           <option value="cosmic_storm">Tormenta Cósmica</option>
         </select>
       </div>
@@ -179,12 +86,7 @@
         title="Primero superá tu nivel en ▶ JUGAR para poder enviarlo">📤 ENVIAR NIVEL</button>
 
       <!-- 5. Previsualización y Prueba de Nivel -->
-      <select id="select-preview-difficulty" data-admin-only="true" class="props-select"
-        style="width: auto; height: 32px; font-size: 11px; padding: 2px 8px; font-weight: bold; background: var(--bg-section); border: 1px solid var(--border); color: #fff; cursor: pointer;"
-        title="Dificultad de la prueba">
-        <option value="challenge">Desafío</option>
-        <option value="relaxed">Relajado</option>
-      </select>
+      
       <button id="btn-play-level" type="button" class="btn btn-primary" title="Probar/Jugar este nivel directamente"
         style="font-weight: bold; background: #27AE60; border-color: #27AE60;">▶ JUGAR</button>
     </header>
@@ -197,33 +99,13 @@
         <summary id="summary-pack-config">Configuración del pack</summary>
         <div class="palette-accordion-content">
           <div style="display: flex; flex-direction: column; gap: 6px;">
-            <div class="props-field" data-admin-only="true">
-              <label class="props-label" for="input-pack-id">PACK ID</label>
-              <input id="input-pack-id" class="props-input" type="text" value="galaxia-alfa" style="height: 26px;" />
-            </div>
+            
             <div class="props-field">
               <label id="label-pack-name" class="props-label" for="input-pack-name">NOMBRE</label>
               <input id="input-pack-name" class="props-input" type="text" value="Galaxia Alfa" style="height: 26px;" />
             </div>
-            <div style="display: flex; gap: 4px;" data-admin-only="true">
-              <div class="props-field" style="flex: 1;">
-                <label class="props-label" for="input-pack-version" title="Versión del paquete de niveles (ej. 1.0.0)."
-                  style="cursor: help;">VER. PACK ⓘ</label>
-                <input id="input-pack-version" class="props-input" type="text" value="1.0.0" style="height: 26px;" />
-              </div>
-              <div class="props-field" style="flex: 1;">
-                <label class="props-label" for="input-req-version"
-                  title="Versión mínima del juego requerida (ej. 1.0.0)." style="cursor: help;">REQ. JUEGO ⓘ</label>
-                <input id="input-req-version" class="props-input" type="text" value="1.0.0" style="height: 26px;" />
-              </div>
-            </div>
-            <div class="props-field" data-admin-only="true">
-              <label class="props-label" for="input-pack-prereq"
-                title="ID del pack predecesor requerido para desbloquear este pack (opcional, ej. galaxia-alfa)."
-                style="cursor: help;">PACK PREDECESOR ⓘ</label>
-              <input id="input-pack-prereq" class="props-input" type="text" placeholder="Ninguno (desbloqueado)"
-                style="height: 26px;" />
-            </div>
+            
+            
             <div class="props-field">
               <label id="label-pack-desc" class="props-label" for="input-pack-desc">DESCRIPCIÓN</label>
               <input id="input-pack-desc" class="props-input" type="text" value="Descripción..."
@@ -596,35 +478,7 @@
             </div>
 
             <!-- Modo Relajado (Opcional) -->
-            <details class="palette-accordion" id="accordion-storm-relaxed" data-admin-only="true"
-              style="margin-top: 6px; border: 1px solid rgba(79, 195, 247, 0.35); border-radius: 4px; background: rgba(79, 195, 247, 0.04);">
-              <summary style="font-size: 10px; color: #4FC3F7; font-weight: bold; cursor: pointer; padding: 4px 6px;">🌟
-                MODO RELAJADO (OPCIONAL)</summary>
-              <div style="padding: 6px; display: flex; flex-direction: column; gap: 6px;">
-                <div style="display: flex; gap: 6px;">
-                  <div class="props-field" style="flex: 1;">
-                    <label class="props-label" for="input-storm-relaxed-speed" style="color: #4FC3F7; font-size: 9px;"
-                      title="Velocidad en modo relajado (vacío = hereda normal)">VEL. RELAJADA</label>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                      <input id="input-storm-relaxed-speed" type="number" class="props-input" min="10" max="300"
-                        step="5" placeholder="Igual a normal"
-                        style="height: 24px; flex: 1; border-color: rgba(79, 195, 247, 0.5); font-size: 11px;" />
-                      <span style="font-size: 9px; color: #8B949E;">px/s</span>
-                    </div>
-                  </div>
-                  <div class="props-field" style="flex: 1;">
-                    <label class="props-label" for="input-storm-relaxed-delay" style="color: #4FC3F7; font-size: 9px;"
-                      title="Demora en modo relajado (vacío = hereda normal)">DEMORA RELAJADA</label>
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                      <input id="input-storm-relaxed-delay" type="number" class="props-input" min="0" max="60"
-                        step="0.5" placeholder="Igual a normal"
-                        style="height: 24px; flex: 1; border-color: rgba(79, 195, 247, 0.5); font-size: 11px;" />
-                      <span style="font-size: 9px; color: #8B949E;">s</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </details>
+            
 
           </div>
         </div>
@@ -751,11 +605,7 @@
                 data-element-preview="anchorProbe"></canvas>
               <span class="palette-label">SONDA</span>
             </div>
-            <div class="palette-item" data-tool="boss" data-admin-only="true" role="button" tabindex="0"
-              aria-label="Jefe" title="Jefe final de galaxia (solo modo administrador)">
-              <canvas class="palette-element-preview" width="64" height="64" data-element-preview="boss"></canvas>
-              <span class="palette-label">JEFE</span>
-            </div>
+            
           </div>
         </div>
       </details>
@@ -969,6 +819,9 @@
         </div>
       </div>
     </div>
+
+    <!-- ── Community Inbox Modal (Admin Only) ── -->
+    
 
   </div>
 
